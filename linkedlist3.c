@@ -35,11 +35,11 @@ void insertAtEnd(struct node** head, int data) {
     temp->next = newNode;
 }
 
-// Delete a node by value
+
 void deleteNode(struct node** head, int key) {
     struct node *temp = *head, *prev = NULL;
 
-    // If the head node holds the key
+   
     if (temp != NULL && temp->data == key) {
         *head = temp->next;
         free(temp);
@@ -47,25 +47,25 @@ void deleteNode(struct node** head, int key) {
         return;
     }
 
-    // Search for the key
+  
     while (temp != NULL && temp->data != key) {
         prev = temp;
         temp = temp->next;
     }
 
-    // Key not found
+  
     if (temp == NULL) {
         printf("Element %d not found.\n", key);
         return;
     }
 
-    // Unlink and delete
+ 
     prev->next = temp->next;
     free(temp);
     printf("Deleted %d from the list.\n", key);
 }
 
-// Search for an element
+
 void search(struct node* head, int key) {
     int pos = 1;
     while (head != NULL) {
@@ -79,7 +79,7 @@ void search(struct node* head, int key) {
     printf("Element %d not found in the list.\n", key);
 }
 
-// Print the linked list
+
 void printList(struct node* head) {
     if (head == NULL) {
         printf("List is empty.\n");
@@ -93,7 +93,7 @@ void printList(struct node* head) {
     printf("NULL\n");
 }
 
-// Main function - menu driven
+
 int main() {
     struct node* head = NULL;
     int choice, data;
